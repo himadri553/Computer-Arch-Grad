@@ -112,8 +112,8 @@ HALT_WORD = 0x0000       # all zeros: empty memory stops the simulator
 NOP_WORD = 0x4000        # OR R0, R0, R0 (writes R0 with its own value)
 
 def check_tables():
-    """Raise AssertionError if the tables disagree with each other.
-
+    """
+    Raise AssertionError if the tables disagree with each other.
     Called by tests/test_isa.py. Keeps the table consistent as it changes.
     """
     assert set(OPCODES) == set(FORMATS), "every mnemonic needs a format"
