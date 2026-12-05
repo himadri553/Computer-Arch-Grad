@@ -1,0 +1,51 @@
+# B4: largest of 8 values (my choice; shows a weakness).
+# There is no "less than" branch. The test is: diff = v - max (8-bit wrap);
+# if bit 7 of diff is 0, then v >= max. This only works for values 0..127.
+# Data: constants 1 at 8, end pointer 32 at 9, mask 0x80 at 10, start pointer 25 at 11.
+# Values at 24..31. Result at 40.
+0x820B   # 0   LD  R1, [11]        ptr = 25
+0x8618   # 1   LD  R3, [24]        max = first value
+0x8808   # 2   LD  R4, [8]         R4 = 1
+0x8A09   # 3   LD  R5, [9]         R5 = 32 (end pointer)
+0x8C0A   # 4   LD  R6, [10]        R6 = 0x80 (sign-bit mask)
+0x4000   # 5   NOP
+0x4000   # 6   NOP
+0x9440   # 7   loop: LDR R2, [R1]  v = mem[ptr]
+0x4000   # 8   NOP
+0x4000   # 9   NOP
+0x2E98   # 10  SUB R7, R2, R3      diff = v - max
+0x4000   # 11  NOP
+0x4000   # 12  NOP
+0x3FF0   # 13  AND R7, R7, R6      keep bit 7 of diff
+0x4000   # 14  NOP
+0x4000   # 15  NOP
+0xBE05   # 16  BEQ R7, R0, take    bit 7 = 0 means v >= max (offset +5)
+0x4000   # 17  NOP (delay slot)
+0x4000   # 18  NOP (delay slot)
+0xB005   # 19  BEQ R0, R0, next    otherwise skip (offset +5)
+0x4000   # 20  NOP (delay slot)
+0x4000   # 21  NOP (delay slot)
+0x1680   # 22  take: ADD R3, R2, R0   max = v
+0x4000   # 23  NOP
+0x4000   # 24  NOP
+0x1260   # 25  next: ADD R1, R1, R4   ptr += 1
+0x4000   # 26  NOP
+0x4000   # 27  NOP
+0xC36A   # 28  BNE R1, R5, loop    until ptr == 32 (offset -22)
+0x4000   # 29  NOP (delay slot)
+0x4000   # 30  NOP (delay slot)
+0xA628   # 31  ST  R3, [40]        store result
+0x0000   # 32  HALT
+.data
+8 1
+9 32
+10 128
+11 25
+24 12
+25 90
+26 33
+27 7
+28 101
+29 64
+30 55
+31 90
