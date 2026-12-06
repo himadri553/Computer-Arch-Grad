@@ -1,0 +1,83 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 LD         00 LD         -             -             -             -
+3      02 JAL        01 LD         00 LD         -             -             -
+4      03 OR         02 JAL        01 LD         00 LD         -             -
+5      04 OR         03 OR         02 JAL        01 LD         LD            -
+6      06 XOR        04 OR         03 OR         02 JAL        LD            -
+7      07 XOR        06 XOR        04 OR         03 OR         JAL           -
+8      08 LD         07 XOR        06 XOR        04 OR         OR            -
+9      09 OR         08 LD         07 XOR        06 XOR        OR            -
+10     10 BEQ        09 OR         08 LD         07 XOR        XOR           -
+11     11 OR         10 BEQ        09 OR         08 LD         XOR           -
+12     12 OR         11 OR         10 BEQ        09 OR         LD            -
+13     13 AND        12 OR         11 OR         10 BEQ        OR            -
+14     14 OR         13 AND        12 OR         11 OR         BEQ           -
+15     15 OR         14 OR         13 AND        12 OR         OR            -
+16     16 BEQ        15 OR         14 OR         13 AND        OR            -
+17     17 OR         16 BEQ        15 OR         14 OR         AND           -
+18     18 OR         17 OR         16 BEQ        15 OR         OR            -
+19     19 ADD        18 OR         17 OR         16 BEQ        OR            -
+20     20 SHL        19 ADD        18 OR         17 OR         BEQ           -
+21     21 SHR        20 SHL        19 ADD        18 OR         OR            -
+22     22 BEQ        21 SHR        20 SHL        19 ADD        OR            -
+23     23 OR         22 BEQ        21 SHR        20 SHL        ADD           -
+24     24 OR         23 OR         22 BEQ        21 SHR        SHL           -
+25     10 BEQ        24 OR         23 OR         22 BEQ        SHR           -
+26     11 OR         10 BEQ        24 OR         23 OR         BEQ           -
+27     12 OR         11 OR         10 BEQ        24 OR         OR            -
+28     13 AND        12 OR         11 OR         10 BEQ        OR            -
+29     14 OR         13 AND        12 OR         11 OR         BEQ           -
+30     15 OR         14 OR         13 AND        12 OR         OR            -
+31     16 BEQ        15 OR         14 OR         13 AND        OR            -
+32     17 OR         16 BEQ        15 OR         14 OR         AND           -
+33     18 OR         17 OR         16 BEQ        15 OR         OR            -
+34     19 ADD        18 OR         17 OR         16 BEQ        OR            -
+35     20 SHL        19 ADD        18 OR         17 OR         BEQ           -
+36     21 SHR        20 SHL        19 ADD        18 OR         OR            -
+37     22 BEQ        21 SHR        20 SHL        19 ADD        OR            -
+38     23 OR         22 BEQ        21 SHR        20 SHL        ADD           -
+39     24 OR         23 OR         22 BEQ        21 SHR        SHL           -
+40     10 BEQ        24 OR         23 OR         22 BEQ        SHR           -
+41     11 OR         10 BEQ        24 OR         23 OR         BEQ           -
+42     12 OR         11 OR         10 BEQ        24 OR         OR            -
+43     13 AND        12 OR         11 OR         10 BEQ        OR            -
+44     14 OR         13 AND        12 OR         11 OR         BEQ           -
+45     15 OR         14 OR         13 AND        12 OR         OR            -
+46     16 BEQ        15 OR         14 OR         13 AND        OR            -
+47     17 OR         16 BEQ        15 OR         14 OR         AND           -
+48     18 OR         17 OR         16 BEQ        15 OR         OR            -
+49     20 SHL        18 OR         17 OR         16 BEQ        OR            -
+50     21 SHR        20 SHL        18 OR         17 OR         BEQ           -
+51     22 BEQ        21 SHR        20 SHL        18 OR         OR            -
+52     23 OR         22 BEQ        21 SHR        20 SHL        OR            -
+53     24 OR         23 OR         22 BEQ        21 SHR        SHL           -
+54     10 BEQ        24 OR         23 OR         22 BEQ        SHR           -
+55     11 OR         10 BEQ        24 OR         23 OR         BEQ           -
+56     12 OR         11 OR         10 BEQ        24 OR         OR            -
+57     13 AND        12 OR         11 OR         10 BEQ        OR            -
+58     14 OR         13 AND        12 OR         11 OR         BEQ           -
+59     15 OR         14 OR         13 AND        12 OR         OR            -
+60     16 BEQ        15 OR         14 OR         13 AND        OR            -
+61     17 OR         16 BEQ        15 OR         14 OR         AND           -
+62     18 OR         17 OR         16 BEQ        15 OR         OR            -
+63     19 ADD        18 OR         17 OR         16 BEQ        OR            -
+64     20 SHL        19 ADD        18 OR         17 OR         BEQ           -
+65     21 SHR        20 SHL        19 ADD        18 OR         OR            -
+66     22 BEQ        21 SHR        20 SHL        19 ADD        OR            -
+67     23 OR         22 BEQ        21 SHR        20 SHL        ADD           -
+68     24 OR         23 OR         22 BEQ        21 SHR        SHL           -
+69     10 BEQ        24 OR         23 OR         22 BEQ        SHR           -
+70     11 OR         10 BEQ        24 OR         23 OR         BEQ           -
+71     12 OR         11 OR         10 BEQ        24 OR         OR            -
+72     25 JR         12 OR         11 OR         10 BEQ        OR            -
+73     26 OR         25 JR         12 OR         11 OR         BEQ           -
+74     27 OR         26 OR         25 JR         12 OR         OR            -
+75     05 HALT       27 OR         26 OR         25 JR         OR            -
+76     06 XOR        05 HALT       27 OR         26 OR         JR            -
+77     07 XOR        06 XOR        05 HALT       27 OR         OR            -
+78     -             -             -             05 HALT       OR            -
+79     -             -             -             -             HALT          -
+
+Cycles: 79   Retired: 75   CPI: 1.05   Stalls: 0   Flushes: 0   Forwards: 0

@@ -1,0 +1,109 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 LD         00 LD         -             -             -             -
+3      02 LD         01 LD         00 LD         -             -             -
+4      03 LD         02 LD         01 LD         00 LD         -             -
+5      04 LD         03 LD         02 LD         01 LD         LD            -
+6      05 LDR        04 LD         03 LD         02 LD         LD            -
+7      06 SUB        05 LDR        04 LD         03 LD         LD            -
+8      07 AND        06 SUB        05 LDR        04 LD         LD            stall
+9      07 AND        06 SUB        -             05 LDR        LD            -
+10     08 BEQ        07 AND        06 SUB        -             LDR           -
+11     09 OR         08 BEQ        07 AND        06 SUB        -             -
+12     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+13     14 ADD        10 OR         09 OR         08 BEQ        AND           -
+14     15 ADD        14 ADD        10 OR         09 OR         BEQ           -
+15     16 BNE        15 ADD        14 ADD        10 OR         OR            -
+16     17 OR         16 BNE        15 ADD        14 ADD        OR            -
+17     18 OR         17 OR         16 BNE        15 ADD        ADD           -
+18     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+19     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+20     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+21     07 AND        06 SUB        -             05 LDR        OR            -
+22     08 BEQ        07 AND        06 SUB        -             LDR           -
+23     09 OR         08 BEQ        07 AND        06 SUB        -             -
+24     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+25     11 BEQ        10 OR         09 OR         08 BEQ        AND           -
+26     12 OR         11 BEQ        10 OR         09 OR         BEQ           -
+27     13 OR         12 OR         11 BEQ        10 OR         OR            -
+28     15 ADD        13 OR         12 OR         11 BEQ        OR            -
+29     16 BNE        15 ADD        13 OR         12 OR         BEQ           -
+30     17 OR         16 BNE        15 ADD        13 OR         OR            -
+31     18 OR         17 OR         16 BNE        15 ADD        OR            -
+32     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+33     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+34     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+35     07 AND        06 SUB        -             05 LDR        OR            -
+36     08 BEQ        07 AND        06 SUB        -             LDR           -
+37     09 OR         08 BEQ        07 AND        06 SUB        -             -
+38     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+39     11 BEQ        10 OR         09 OR         08 BEQ        AND           -
+40     12 OR         11 BEQ        10 OR         09 OR         BEQ           -
+41     13 OR         12 OR         11 BEQ        10 OR         OR            -
+42     15 ADD        13 OR         12 OR         11 BEQ        OR            -
+43     16 BNE        15 ADD        13 OR         12 OR         BEQ           -
+44     17 OR         16 BNE        15 ADD        13 OR         OR            -
+45     18 OR         17 OR         16 BNE        15 ADD        OR            -
+46     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+47     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+48     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+49     07 AND        06 SUB        -             05 LDR        OR            -
+50     08 BEQ        07 AND        06 SUB        -             LDR           -
+51     09 OR         08 BEQ        07 AND        06 SUB        -             -
+52     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+53     14 ADD        10 OR         09 OR         08 BEQ        AND           -
+54     15 ADD        14 ADD        10 OR         09 OR         BEQ           -
+55     16 BNE        15 ADD        14 ADD        10 OR         OR            -
+56     17 OR         16 BNE        15 ADD        14 ADD        OR            -
+57     18 OR         17 OR         16 BNE        15 ADD        ADD           -
+58     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+59     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+60     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+61     07 AND        06 SUB        -             05 LDR        OR            -
+62     08 BEQ        07 AND        06 SUB        -             LDR           -
+63     09 OR         08 BEQ        07 AND        06 SUB        -             -
+64     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+65     11 BEQ        10 OR         09 OR         08 BEQ        AND           -
+66     12 OR         11 BEQ        10 OR         09 OR         BEQ           -
+67     13 OR         12 OR         11 BEQ        10 OR         OR            -
+68     15 ADD        13 OR         12 OR         11 BEQ        OR            -
+69     16 BNE        15 ADD        13 OR         12 OR         BEQ           -
+70     17 OR         16 BNE        15 ADD        13 OR         OR            -
+71     18 OR         17 OR         16 BNE        15 ADD        OR            -
+72     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+73     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+74     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+75     07 AND        06 SUB        -             05 LDR        OR            -
+76     08 BEQ        07 AND        06 SUB        -             LDR           -
+77     09 OR         08 BEQ        07 AND        06 SUB        -             -
+78     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+79     11 BEQ        10 OR         09 OR         08 BEQ        AND           -
+80     12 OR         11 BEQ        10 OR         09 OR         BEQ           -
+81     13 OR         12 OR         11 BEQ        10 OR         OR            -
+82     15 ADD        13 OR         12 OR         11 BEQ        OR            -
+83     16 BNE        15 ADD        13 OR         12 OR         BEQ           -
+84     17 OR         16 BNE        15 ADD        13 OR         OR            -
+85     18 OR         17 OR         16 BNE        15 ADD        OR            -
+86     05 LDR        18 OR         17 OR         16 BNE        ADD           -
+87     06 SUB        05 LDR        18 OR         17 OR         BNE           -
+88     07 AND        06 SUB        05 LDR        18 OR         OR            stall
+89     07 AND        06 SUB        -             05 LDR        OR            -
+90     08 BEQ        07 AND        06 SUB        -             LDR           -
+91     09 OR         08 BEQ        07 AND        06 SUB        -             -
+92     10 OR         09 OR         08 BEQ        07 AND        SUB           -
+93     11 BEQ        10 OR         09 OR         08 BEQ        AND           -
+94     12 OR         11 BEQ        10 OR         09 OR         BEQ           -
+95     13 OR         12 OR         11 BEQ        10 OR         OR            -
+96     15 ADD        13 OR         12 OR         11 BEQ        OR            -
+97     16 BNE        15 ADD        13 OR         12 OR         BEQ           -
+98     17 OR         16 BNE        15 ADD        13 OR         OR            -
+99     18 OR         17 OR         16 BNE        15 ADD        OR            -
+100    19 ST         18 OR         17 OR         16 BNE        ADD           -
+101    20 HALT       19 ST         18 OR         17 OR         BNE           -
+102    21 HALT       20 HALT       19 ST         18 OR         OR            -
+103    22 HALT       21 HALT       20 HALT       19 ST         OR            -
+104    -             -             -             20 HALT       ST            -
+105    -             -             -             -             HALT          -
+
+Cycles: 105   Retired: 94   CPI: 1.12   Stalls: 7   Flushes: 0   Forwards: 28

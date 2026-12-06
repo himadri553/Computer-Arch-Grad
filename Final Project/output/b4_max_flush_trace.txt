@@ -1,0 +1,97 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 LD         00 LD         -             -             -             -
+3      02 LD         01 LD         00 LD         -             -             -
+4      03 LD         02 LD         01 LD         00 LD         -             -
+5      04 LD         03 LD         02 LD         01 LD         LD            -
+6      05 LDR        04 LD         03 LD         02 LD         LD            -
+7      06 SUB        05 LDR        04 LD         03 LD         LD            -
+8      07 AND        06 SUB        05 LDR        04 LD         LD            stall
+9      07 AND        06 SUB        -             05 LDR        LD            -
+10     08 BEQ        07 AND        06 SUB        -             LDR           -
+11     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+12     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           flush
+13     10 ADD        -             -             08 BEQ        AND           -
+14     11 ADD        10 ADD        -             -             BEQ           -
+15     12 BNE        11 ADD        10 ADD        -             -             -
+16     13 ST         12 BNE        11 ADD        10 ADD        -             -
+17     14 HALT       13 ST         12 BNE        11 ADD        ADD           flush
+18     05 LDR        -             -             12 BNE        ADD           -
+19     06 SUB        05 LDR        -             -             BNE           -
+20     07 AND        06 SUB        05 LDR        -             -             stall
+21     07 AND        06 SUB        -             05 LDR        -             -
+22     08 BEQ        07 AND        06 SUB        -             LDR           -
+23     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+24     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           -
+25     11 ADD        10 ADD        09 BEQ        08 BEQ        AND           flush
+26     11 ADD        -             -             09 BEQ        BEQ           -
+27     12 BNE        11 ADD        -             -             BEQ           -
+28     13 ST         12 BNE        11 ADD        -             -             -
+29     14 HALT       13 ST         12 BNE        11 ADD        -             flush
+30     05 LDR        -             -             12 BNE        ADD           -
+31     06 SUB        05 LDR        -             -             BNE           -
+32     07 AND        06 SUB        05 LDR        -             -             stall
+33     07 AND        06 SUB        -             05 LDR        -             -
+34     08 BEQ        07 AND        06 SUB        -             LDR           -
+35     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+36     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           -
+37     11 ADD        10 ADD        09 BEQ        08 BEQ        AND           flush
+38     11 ADD        -             -             09 BEQ        BEQ           -
+39     12 BNE        11 ADD        -             -             BEQ           -
+40     13 ST         12 BNE        11 ADD        -             -             -
+41     14 HALT       13 ST         12 BNE        11 ADD        -             flush
+42     05 LDR        -             -             12 BNE        ADD           -
+43     06 SUB        05 LDR        -             -             BNE           -
+44     07 AND        06 SUB        05 LDR        -             -             stall
+45     07 AND        06 SUB        -             05 LDR        -             -
+46     08 BEQ        07 AND        06 SUB        -             LDR           -
+47     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+48     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           flush
+49     10 ADD        -             -             08 BEQ        AND           -
+50     11 ADD        10 ADD        -             -             BEQ           -
+51     12 BNE        11 ADD        10 ADD        -             -             -
+52     13 ST         12 BNE        11 ADD        10 ADD        -             -
+53     14 HALT       13 ST         12 BNE        11 ADD        ADD           flush
+54     05 LDR        -             -             12 BNE        ADD           -
+55     06 SUB        05 LDR        -             -             BNE           -
+56     07 AND        06 SUB        05 LDR        -             -             stall
+57     07 AND        06 SUB        -             05 LDR        -             -
+58     08 BEQ        07 AND        06 SUB        -             LDR           -
+59     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+60     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           -
+61     11 ADD        10 ADD        09 BEQ        08 BEQ        AND           flush
+62     11 ADD        -             -             09 BEQ        BEQ           -
+63     12 BNE        11 ADD        -             -             BEQ           -
+64     13 ST         12 BNE        11 ADD        -             -             -
+65     14 HALT       13 ST         12 BNE        11 ADD        -             flush
+66     05 LDR        -             -             12 BNE        ADD           -
+67     06 SUB        05 LDR        -             -             BNE           -
+68     07 AND        06 SUB        05 LDR        -             -             stall
+69     07 AND        06 SUB        -             05 LDR        -             -
+70     08 BEQ        07 AND        06 SUB        -             LDR           -
+71     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+72     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           -
+73     11 ADD        10 ADD        09 BEQ        08 BEQ        AND           flush
+74     11 ADD        -             -             09 BEQ        BEQ           -
+75     12 BNE        11 ADD        -             -             BEQ           -
+76     13 ST         12 BNE        11 ADD        -             -             -
+77     14 HALT       13 ST         12 BNE        11 ADD        -             flush
+78     05 LDR        -             -             12 BNE        ADD           -
+79     06 SUB        05 LDR        -             -             BNE           -
+80     07 AND        06 SUB        05 LDR        -             -             stall
+81     07 AND        06 SUB        -             05 LDR        -             -
+82     08 BEQ        07 AND        06 SUB        -             LDR           -
+83     09 BEQ        08 BEQ        07 AND        06 SUB        -             -
+84     10 ADD        09 BEQ        08 BEQ        07 AND        SUB           -
+85     11 ADD        10 ADD        09 BEQ        08 BEQ        AND           flush
+86     11 ADD        -             -             09 BEQ        BEQ           -
+87     12 BNE        11 ADD        -             -             BEQ           -
+88     13 ST         12 BNE        11 ADD        -             -             -
+89     14 HALT       13 ST         12 BNE        11 ADD        -             -
+90     15 HALT       14 HALT       13 ST         12 BNE        ADD           -
+91     16 HALT       15 HALT       14 HALT       13 ST         BNE           -
+92     -             -             -             14 HALT       ST            -
+93     -             -             -             -             HALT          -
+
+Cycles: 93   Retired: 56   CPI: 1.66   Stalls: 7   Flushes: 13   Forwards: 28

@@ -1,0 +1,29 @@
+0x8210   #   0  LD   R1, [16]
+0x8411   #   1  LD   R2, [17]
+0xDE06   #   2  JAL  R7, B2
+0x4000   #   3  NOP
+0x4000   #   4  NOP
+0x0000   #   5  HALT
+0x56D8   #   6  XOR  R3, R3, R3
+0x5B68   #   7  XOR  R5, R5, R5
+0x8C08   #   8  LD   R6, [8]
+0xB54C   #   9  BEQ  R2, R5, done
+0x4000   #  10  NOP
+0x4000   #  11  NOP
+0x38B0   #  12  AND  R4, R2, R6
+0xB943   #  13  BEQ  R4, R5, skip
+0x4000   #  14  NOP
+0x4000   #  15  NOP
+0x16C8   #  16  ADD  R3, R3, R1
+0x6200   #  17  SHL  R1, R1
+0x7400   #  18  SHR  R2, R2
+0xBB75   #  19  BEQ  R5, R5, loop
+0x4000   #  20  NOP
+0x4000   #  21  NOP
+0xEE00   #  22  JR   R7
+0x4000   #  23  NOP
+0x4000   #  24  NOP
+.data
+8 1
+16 13
+17 11

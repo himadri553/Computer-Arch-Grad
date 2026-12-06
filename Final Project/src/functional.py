@@ -3,13 +3,22 @@
 This is the reference answer. Pipeline mode must end with the same
 registers and data memory (self-check, S6).
 
-Delay slots: after a BEQ, BNE, JAL or JR, the next DELAY_SLOTS (2)
-instructions always run. The jump takes effect after them.
+Two control models (the "control" argument):
+
+delay (default, the M2 design). After a BEQ, BNE, JAL or JR, the next
+DELAY_SLOTS (2) instructions always run. The jump takes effect after them.
   - Taken branch: next PC = PC + 1 + offset.
   - Branch not taken: next PC = PC + 3 (past its two delay slots).
   - JAL: saves PC + 3 in rd, then jumps to addr8.
   - JR: jumps to the address in rs.
-A control instruction may not sit inside another instruction's delay slot.
+  A control instruction may not sit inside another instruction's delay slot.
+
+flush (hazard level "full"). No delay slots. The next instruction is the
+target if the jump is taken, otherwise the one after it.
+  - Taken branch: next PC = PC + 1 + offset.
+  - Branch not taken: next PC = PC + 1.
+  - JAL: saves PC + 1 in rd, then jumps to addr8.
+  - JR: jumps to the address in rs.
 
 HALT counts as a retired instruction. Once HALT runs, nothing else runs.
 """
@@ -25,6 +34,8 @@ from isa import (
 )
 from regfile import RegisterFile
 
+CONTROL_MODELS = ("delay", "flush")
+
 
 class FunctionalError(RuntimeError):
     """Raised for a run that breaks the rules (bad control flow, no HALT)."""
@@ -33,9 +44,12 @@ class FunctionalError(RuntimeError):
 class FunctionalCPU:
     """Runs a program one instruction at a time."""
 
-    def __init__(self, imem, dmem):
+    def __init__(self, imem, dmem, control="delay"):
+        if control not in CONTROL_MODELS:
+            raise FunctionalError(f"control must be 'delay' or 'flush', got {control!r}")
         self.imem = imem
         self.dmem = dmem
+        self.control = control
         self.regs = RegisterFile()
         self.pc = 0
         self.halted = False
@@ -50,6 +64,15 @@ class FunctionalCPU:
 
         pc = self.pc
         instr = decode(self.imem.fetch(pc))
+
+        if self.control == "flush":
+            target = self._execute(instr, pc)
+            self.retired += 1
+            if self.halted:
+                return
+            self.pc = (target if target is not None else pc + 1) & ADDR_MASK
+            return
+
         is_control = instr.mnemonic in CONTROL_MNEMONICS
         if is_control and self._delay_left:
             raise FunctionalError(
@@ -93,9 +116,13 @@ class FunctionalCPU:
         }
 
     def _execute(self, instr, pc):
-        """Carry out one instruction. Returns a jump target for control instructions."""
+        """Carry out one instruction. Returns a jump target for control instructions.
+
+        In flush mode a branch that is not taken returns None.
+        """
         m = instr.mnemonic
         regs = self.regs
+        flush = self.control == "flush"
 
         if m == "HALT":
             self.halted = True
@@ -126,10 +153,13 @@ class FunctionalCPU:
             taken = same if m == "BEQ" else not same
             if taken:
                 return (pc + 1 + instr.offset) & ADDR_MASK
+            if flush:
+                return None
             return (pc + 1 + DELAY_SLOTS) & ADDR_MASK
 
         if m == "JAL":
-            regs.write(instr.rd, (pc + JAL_RETURN_OFFSET) & ADDR_MASK)
+            ret = 1 if flush else JAL_RETURN_OFFSET
+            regs.write(instr.rd, (pc + ret) & ADDR_MASK)
             return instr.addr
 
         if m == "JR":

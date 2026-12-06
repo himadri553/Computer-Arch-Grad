@@ -1,0 +1,20 @@
+Engine: functional
+Halted: yes
+Registers:
+  R0 = 0 (0x00)
+  R1 = 80 (0x50)
+  R2 = 0 (0x00)
+  R3 = 87 (0x57)
+  R4 = 42 (0x2a)
+  R5 = 0 (0x00)
+  R6 = 1 (0x01)
+  R7 = 11 (0x0b)
+Data memory used:
+  [8] = 1 (0x01)
+  [16] = 6 (0x06)
+  [17] = 7 (0x07)
+  [18] = 5 (0x05)
+  [19] = 9 (0x09)
+  [20] = 42 (0x2a)
+  [21] = 87 (0x57)
+Instructions retired: 142

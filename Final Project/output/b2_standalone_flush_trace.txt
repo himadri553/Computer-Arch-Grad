@@ -1,0 +1,60 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 LD         00 LD         -             -             -             -
+3      02 JAL        01 LD         00 LD         -             -             -
+4      03 HALT       02 JAL        01 LD         00 LD         -             -
+5      04 XOR        03 HALT       02 JAL        01 LD         LD            flush
+6      04 XOR        -             -             02 JAL        LD            -
+7      05 XOR        04 XOR        -             -             JAL           -
+8      06 LD         05 XOR        04 XOR        -             -             -
+9      07 BEQ        06 LD         05 XOR        04 XOR        -             -
+10     08 AND        07 BEQ        06 LD         05 XOR        XOR           -
+11     09 BEQ        08 AND        07 BEQ        06 LD         XOR           -
+12     10 ADD        09 BEQ        08 AND        07 BEQ        LD            -
+13     11 SHL        10 ADD        09 BEQ        08 AND        BEQ           -
+14     12 SHR        11 SHL        10 ADD        09 BEQ        AND           -
+15     13 BEQ        12 SHR        11 SHL        10 ADD        BEQ           -
+16     14 JR         13 BEQ        12 SHR        11 SHL        ADD           -
+17     15 HALT       14 JR         13 BEQ        12 SHR        SHL           flush
+18     07 BEQ        -             -             13 BEQ        SHR           -
+19     08 AND        07 BEQ        -             -             BEQ           -
+20     09 BEQ        08 AND        07 BEQ        -             -             -
+21     10 ADD        09 BEQ        08 AND        07 BEQ        -             -
+22     11 SHL        10 ADD        09 BEQ        08 AND        BEQ           -
+23     12 SHR        11 SHL        10 ADD        09 BEQ        AND           -
+24     13 BEQ        12 SHR        11 SHL        10 ADD        BEQ           -
+25     14 JR         13 BEQ        12 SHR        11 SHL        ADD           -
+26     15 HALT       14 JR         13 BEQ        12 SHR        SHL           flush
+27     07 BEQ        -             -             13 BEQ        SHR           -
+28     08 AND        07 BEQ        -             -             BEQ           -
+29     09 BEQ        08 AND        07 BEQ        -             -             -
+30     10 ADD        09 BEQ        08 AND        07 BEQ        -             -
+31     11 SHL        10 ADD        09 BEQ        08 AND        BEQ           flush
+32     11 SHL        -             -             09 BEQ        AND           -
+33     12 SHR        11 SHL        -             -             BEQ           -
+34     13 BEQ        12 SHR        11 SHL        -             -             -
+35     14 JR         13 BEQ        12 SHR        11 SHL        -             -
+36     15 HALT       14 JR         13 BEQ        12 SHR        SHL           flush
+37     07 BEQ        -             -             13 BEQ        SHR           -
+38     08 AND        07 BEQ        -             -             BEQ           -
+39     09 BEQ        08 AND        07 BEQ        -             -             -
+40     10 ADD        09 BEQ        08 AND        07 BEQ        -             -
+41     11 SHL        10 ADD        09 BEQ        08 AND        BEQ           -
+42     12 SHR        11 SHL        10 ADD        09 BEQ        AND           -
+43     13 BEQ        12 SHR        11 SHL        10 ADD        BEQ           -
+44     14 JR         13 BEQ        12 SHR        11 SHL        ADD           -
+45     15 HALT       14 JR         13 BEQ        12 SHR        SHL           flush
+46     07 BEQ        -             -             13 BEQ        SHR           -
+47     08 AND        07 BEQ        -             -             BEQ           -
+48     09 BEQ        08 AND        07 BEQ        -             -             flush
+49     14 JR         -             -             07 BEQ        -             -
+50     15 HALT       14 JR         -             -             BEQ           -
+51     16 HALT       15 HALT       14 JR         -             -             flush
+52     03 HALT       -             -             14 JR         -             -
+53     04 XOR        03 HALT       -             -             JR            -
+54     05 XOR        04 XOR        03 HALT       -             -             -
+55     -             -             -             03 HALT       -             -
+56     -             -             -             -             HALT          -
+
+Cycles: 56   Retired: 36   CPI: 1.56   Stalls: 0   Flushes: 8   Forwards: 6

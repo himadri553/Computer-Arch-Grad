@@ -1,0 +1,70 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 XOR        -             -             -             -             -
+2      01 XOR        00 XOR        -             -             -             -
+3      02 LD         01 XOR        00 XOR        -             -             -
+4      03 LD         02 LD         01 XOR        00 XOR        -             -
+5      04 LDR        03 LD         02 LD         01 XOR        XOR           -
+6      05 ADD        04 LDR        03 LD         02 LD         XOR           -
+7      06 ADD        05 ADD        04 LDR        03 LD         LD            stall
+8      06 ADD        05 ADD        -             04 LDR        LD            -
+9      07 BNE        06 ADD        05 ADD        -             LDR           -
+10     08 OR         07 BNE        06 ADD        05 ADD        -             -
+11     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+12     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+13     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+14     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+15     06 ADD        05 ADD        -             04 LDR        OR            -
+16     07 BNE        06 ADD        05 ADD        -             LDR           -
+17     08 OR         07 BNE        06 ADD        05 ADD        -             -
+18     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+19     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+20     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+21     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+22     06 ADD        05 ADD        -             04 LDR        OR            -
+23     07 BNE        06 ADD        05 ADD        -             LDR           -
+24     08 OR         07 BNE        06 ADD        05 ADD        -             -
+25     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+26     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+27     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+28     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+29     06 ADD        05 ADD        -             04 LDR        OR            -
+30     07 BNE        06 ADD        05 ADD        -             LDR           -
+31     08 OR         07 BNE        06 ADD        05 ADD        -             -
+32     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+33     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+34     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+35     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+36     06 ADD        05 ADD        -             04 LDR        OR            -
+37     07 BNE        06 ADD        05 ADD        -             LDR           -
+38     08 OR         07 BNE        06 ADD        05 ADD        -             -
+39     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+40     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+41     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+42     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+43     06 ADD        05 ADD        -             04 LDR        OR            -
+44     07 BNE        06 ADD        05 ADD        -             LDR           -
+45     08 OR         07 BNE        06 ADD        05 ADD        -             -
+46     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+47     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+48     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+49     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+50     06 ADD        05 ADD        -             04 LDR        OR            -
+51     07 BNE        06 ADD        05 ADD        -             LDR           -
+52     08 OR         07 BNE        06 ADD        05 ADD        -             -
+53     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+54     04 LDR        09 OR         08 OR         07 BNE        ADD           -
+55     05 ADD        04 LDR        09 OR         08 OR         BNE           -
+56     06 ADD        05 ADD        04 LDR        09 OR         OR            stall
+57     06 ADD        05 ADD        -             04 LDR        OR            -
+58     07 BNE        06 ADD        05 ADD        -             LDR           -
+59     08 OR         07 BNE        06 ADD        05 ADD        -             -
+60     09 OR         08 OR         07 BNE        06 ADD        ADD           -
+61     10 ST         09 OR         08 OR         07 BNE        ADD           -
+62     11 HALT       10 ST         09 OR         08 OR         BNE           -
+63     12 HALT       11 HALT       10 ST         09 OR         OR            -
+64     13 HALT       12 HALT       11 HALT       10 ST         OR            -
+65     -             -             -             11 HALT       ST            -
+66     -             -             -             -             HALT          -
+
+Cycles: 66   Retired: 54   CPI: 1.22   Stalls: 8   Flushes: 0   Forwards: 16

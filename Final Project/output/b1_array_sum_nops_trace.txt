@@ -1,0 +1,96 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 XOR        -             -             -             -             -
+2      01 XOR        00 XOR        -             -             -             -
+3      02 LD         01 XOR        00 XOR        -             -             -
+4      03 LD         02 LD         01 XOR        00 XOR        -             -
+5      04 OR         03 LD         02 LD         01 XOR        XOR           -
+6      05 OR         04 OR         03 LD         02 LD         XOR           -
+7      06 LDR        05 OR         04 OR         03 LD         LD            -
+8      07 OR         06 LDR        05 OR         04 OR         LD            -
+9      08 OR         07 OR         06 LDR        05 OR         OR            -
+10     09 ADD        08 OR         07 OR         06 LDR        OR            -
+11     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+12     11 OR         10 ADD        09 ADD        08 OR         OR            -
+13     12 OR         11 OR         10 ADD        09 ADD        OR            -
+14     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+15     14 OR         13 BNE        12 OR         11 OR         ADD           -
+16     15 OR         14 OR         13 BNE        12 OR         OR            -
+17     06 LDR        15 OR         14 OR         13 BNE        OR            -
+18     07 OR         06 LDR        15 OR         14 OR         BNE           -
+19     08 OR         07 OR         06 LDR        15 OR         OR            -
+20     09 ADD        08 OR         07 OR         06 LDR        OR            -
+21     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+22     11 OR         10 ADD        09 ADD        08 OR         OR            -
+23     12 OR         11 OR         10 ADD        09 ADD        OR            -
+24     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+25     14 OR         13 BNE        12 OR         11 OR         ADD           -
+26     15 OR         14 OR         13 BNE        12 OR         OR            -
+27     06 LDR        15 OR         14 OR         13 BNE        OR            -
+28     07 OR         06 LDR        15 OR         14 OR         BNE           -
+29     08 OR         07 OR         06 LDR        15 OR         OR            -
+30     09 ADD        08 OR         07 OR         06 LDR        OR            -
+31     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+32     11 OR         10 ADD        09 ADD        08 OR         OR            -
+33     12 OR         11 OR         10 ADD        09 ADD        OR            -
+34     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+35     14 OR         13 BNE        12 OR         11 OR         ADD           -
+36     15 OR         14 OR         13 BNE        12 OR         OR            -
+37     06 LDR        15 OR         14 OR         13 BNE        OR            -
+38     07 OR         06 LDR        15 OR         14 OR         BNE           -
+39     08 OR         07 OR         06 LDR        15 OR         OR            -
+40     09 ADD        08 OR         07 OR         06 LDR        OR            -
+41     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+42     11 OR         10 ADD        09 ADD        08 OR         OR            -
+43     12 OR         11 OR         10 ADD        09 ADD        OR            -
+44     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+45     14 OR         13 BNE        12 OR         11 OR         ADD           -
+46     15 OR         14 OR         13 BNE        12 OR         OR            -
+47     06 LDR        15 OR         14 OR         13 BNE        OR            -
+48     07 OR         06 LDR        15 OR         14 OR         BNE           -
+49     08 OR         07 OR         06 LDR        15 OR         OR            -
+50     09 ADD        08 OR         07 OR         06 LDR        OR            -
+51     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+52     11 OR         10 ADD        09 ADD        08 OR         OR            -
+53     12 OR         11 OR         10 ADD        09 ADD        OR            -
+54     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+55     14 OR         13 BNE        12 OR         11 OR         ADD           -
+56     15 OR         14 OR         13 BNE        12 OR         OR            -
+57     06 LDR        15 OR         14 OR         13 BNE        OR            -
+58     07 OR         06 LDR        15 OR         14 OR         BNE           -
+59     08 OR         07 OR         06 LDR        15 OR         OR            -
+60     09 ADD        08 OR         07 OR         06 LDR        OR            -
+61     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+62     11 OR         10 ADD        09 ADD        08 OR         OR            -
+63     12 OR         11 OR         10 ADD        09 ADD        OR            -
+64     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+65     14 OR         13 BNE        12 OR         11 OR         ADD           -
+66     15 OR         14 OR         13 BNE        12 OR         OR            -
+67     06 LDR        15 OR         14 OR         13 BNE        OR            -
+68     07 OR         06 LDR        15 OR         14 OR         BNE           -
+69     08 OR         07 OR         06 LDR        15 OR         OR            -
+70     09 ADD        08 OR         07 OR         06 LDR        OR            -
+71     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+72     11 OR         10 ADD        09 ADD        08 OR         OR            -
+73     12 OR         11 OR         10 ADD        09 ADD        OR            -
+74     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+75     14 OR         13 BNE        12 OR         11 OR         ADD           -
+76     15 OR         14 OR         13 BNE        12 OR         OR            -
+77     06 LDR        15 OR         14 OR         13 BNE        OR            -
+78     07 OR         06 LDR        15 OR         14 OR         BNE           -
+79     08 OR         07 OR         06 LDR        15 OR         OR            -
+80     09 ADD        08 OR         07 OR         06 LDR        OR            -
+81     10 ADD        09 ADD        08 OR         07 OR         LDR           -
+82     11 OR         10 ADD        09 ADD        08 OR         OR            -
+83     12 OR         11 OR         10 ADD        09 ADD        OR            -
+84     13 BNE        12 OR         11 OR         10 ADD        ADD           -
+85     14 OR         13 BNE        12 OR         11 OR         ADD           -
+86     15 OR         14 OR         13 BNE        12 OR         OR            -
+87     16 ST         15 OR         14 OR         13 BNE        OR            -
+88     17 HALT       16 ST         15 OR         14 OR         BNE           -
+89     18 HALT       17 HALT       16 ST         15 OR         OR            -
+90     19 HALT       18 HALT       17 HALT       16 ST         OR            -
+91     -             -             -             17 HALT       ST            -
+92     -             -             -             -             HALT          -
+
+Cycles: 92   Retired: 88   CPI: 1.05   Stalls: 0   Flushes: 0   Forwards: 0

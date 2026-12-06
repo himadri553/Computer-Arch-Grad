@@ -1,0 +1,18 @@
+Benchmark         Config                         Instr  Cycles    CPI  Stall  Flush   Fwd  Result
+-------------------------------------------------------------------------------------------------
+B1 array sum      (a) NOPs, no hazard hardware      88      92   1.05      0      0     0  61 (ok)
+B1 array sum      (b) stalls only                   54      90   1.67     32      0     0  61 (ok)
+B1 array sum      (c) stalls + forwarding           54      66   1.22      8      0    16  61 (ok)
+B1 array sum      (d) full design                   38      64   1.68      8      7    16  61 (ok)
+B2 multiply       (a) NOPs, no hazard hardware      75      79   1.05      0      0     0  143 (ok)
+B2 multiply       (b) stalls only                   66      79   1.20      9      0     0  143 (ok)
+B2 multiply       (c) stalls + forwarding           66      70   1.06      0      0     5  143 (ok)
+B2 multiply       (d) full design                   36      56   1.56      0      8     6  143 (ok)
+B3 function call  (a) NOPs, no hazard hardware     142     146   1.03      0      0     0  87 (ok)
+B3 function call  (b) stalls only                  122     146   1.20     20      0     0  87 (ok)
+B3 function call  (c) stalls + forwarding          122     127   1.04      1      0    11  87 (ok)
+B3 function call  (d) full design                   68     103   1.51      1     15    13  87 (ok)
+B4 largest        (a) NOPs, no hazard hardware     156     160   1.03      0      0     0  101 (ok)
+B4 largest        (b) stalls only                   94     154   1.64     56      0     0  101 (ok)
+B4 largest        (c) stalls + forwarding           94     105   1.12      7      0    28  101 (ok)
+B4 largest        (d) full design                   56      93   1.66      7     13    28  101 (ok)

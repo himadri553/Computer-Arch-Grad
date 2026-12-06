@@ -1,0 +1,107 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 LD         00 LD         -             -             -             -
+3      02 JAL        01 LD         00 LD         -             -             -
+4      03 ST         02 JAL        01 LD         00 LD         -             -
+5      04 LD         03 ST         02 JAL        01 LD         LD            flush
+6      11 XOR        -             -             02 JAL        LD            -
+7      12 XOR        11 XOR        -             -             JAL           -
+8      13 LD         12 XOR        11 XOR        -             -             -
+9      14 BEQ        13 LD         12 XOR        11 XOR        -             -
+10     15 AND        14 BEQ        13 LD         12 XOR        XOR           -
+11     16 BEQ        15 AND        14 BEQ        13 LD         XOR           -
+12     17 ADD        16 BEQ        15 AND        14 BEQ        LD            -
+13     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           -
+14     19 SHR        18 SHL        17 ADD        16 BEQ        AND           -
+15     20 BEQ        19 SHR        18 SHL        17 ADD        BEQ           -
+16     21 JR         20 BEQ        19 SHR        18 SHL        ADD           -
+17     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+18     14 BEQ        -             -             20 BEQ        SHR           -
+19     15 AND        14 BEQ        -             -             BEQ           -
+20     16 BEQ        15 AND        14 BEQ        -             -             -
+21     17 ADD        16 BEQ        15 AND        14 BEQ        -             -
+22     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           -
+23     19 SHR        18 SHL        17 ADD        16 BEQ        AND           -
+24     20 BEQ        19 SHR        18 SHL        17 ADD        BEQ           -
+25     21 JR         20 BEQ        19 SHR        18 SHL        ADD           -
+26     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+27     14 BEQ        -             -             20 BEQ        SHR           -
+28     15 AND        14 BEQ        -             -             BEQ           -
+29     16 BEQ        15 AND        14 BEQ        -             -             -
+30     17 ADD        16 BEQ        15 AND        14 BEQ        -             -
+31     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           -
+32     19 SHR        18 SHL        17 ADD        16 BEQ        AND           -
+33     20 BEQ        19 SHR        18 SHL        17 ADD        BEQ           -
+34     21 JR         20 BEQ        19 SHR        18 SHL        ADD           -
+35     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+36     14 BEQ        -             -             20 BEQ        SHR           -
+37     15 AND        14 BEQ        -             -             BEQ           -
+38     16 BEQ        15 AND        14 BEQ        -             -             flush
+39     21 JR         -             -             14 BEQ        -             -
+40     22 HALT       21 JR         -             -             BEQ           -
+41     23 HALT       22 HALT       21 JR         -             -             flush
+42     03 ST         -             -             21 JR         -             -
+43     04 LD         03 ST         -             -             JR            -
+44     05 LD         04 LD         03 ST         -             -             -
+45     06 JAL        05 LD         04 LD         03 ST         -             -
+46     07 LD         06 JAL        05 LD         04 LD         ST            -
+47     08 ADD        07 LD         06 JAL        05 LD         LD            flush
+48     11 XOR        -             -             06 JAL        LD            -
+49     12 XOR        11 XOR        -             -             JAL           -
+50     13 LD         12 XOR        11 XOR        -             -             -
+51     14 BEQ        13 LD         12 XOR        11 XOR        -             -
+52     15 AND        14 BEQ        13 LD         12 XOR        XOR           -
+53     16 BEQ        15 AND        14 BEQ        13 LD         XOR           -
+54     17 ADD        16 BEQ        15 AND        14 BEQ        LD            -
+55     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           -
+56     19 SHR        18 SHL        17 ADD        16 BEQ        AND           -
+57     20 BEQ        19 SHR        18 SHL        17 ADD        BEQ           -
+58     21 JR         20 BEQ        19 SHR        18 SHL        ADD           -
+59     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+60     14 BEQ        -             -             20 BEQ        SHR           -
+61     15 AND        14 BEQ        -             -             BEQ           -
+62     16 BEQ        15 AND        14 BEQ        -             -             -
+63     17 ADD        16 BEQ        15 AND        14 BEQ        -             -
+64     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           flush
+65     18 SHL        -             -             16 BEQ        AND           -
+66     19 SHR        18 SHL        -             -             BEQ           -
+67     20 BEQ        19 SHR        18 SHL        -             -             -
+68     21 JR         20 BEQ        19 SHR        18 SHL        -             -
+69     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+70     14 BEQ        -             -             20 BEQ        SHR           -
+71     15 AND        14 BEQ        -             -             BEQ           -
+72     16 BEQ        15 AND        14 BEQ        -             -             -
+73     17 ADD        16 BEQ        15 AND        14 BEQ        -             -
+74     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           flush
+75     18 SHL        -             -             16 BEQ        AND           -
+76     19 SHR        18 SHL        -             -             BEQ           -
+77     20 BEQ        19 SHR        18 SHL        -             -             -
+78     21 JR         20 BEQ        19 SHR        18 SHL        -             -
+79     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+80     14 BEQ        -             -             20 BEQ        SHR           -
+81     15 AND        14 BEQ        -             -             BEQ           -
+82     16 BEQ        15 AND        14 BEQ        -             -             -
+83     17 ADD        16 BEQ        15 AND        14 BEQ        -             -
+84     18 SHL        17 ADD        16 BEQ        15 AND        BEQ           -
+85     19 SHR        18 SHL        17 ADD        16 BEQ        AND           -
+86     20 BEQ        19 SHR        18 SHL        17 ADD        BEQ           -
+87     21 JR         20 BEQ        19 SHR        18 SHL        ADD           -
+88     22 HALT       21 JR         20 BEQ        19 SHR        SHL           flush
+89     14 BEQ        -             -             20 BEQ        SHR           -
+90     15 AND        14 BEQ        -             -             BEQ           -
+91     16 BEQ        15 AND        14 BEQ        -             -             flush
+92     21 JR         -             -             14 BEQ        -             -
+93     22 HALT       21 JR         -             -             BEQ           -
+94     23 HALT       22 HALT       21 JR         -             -             flush
+95     07 LD         -             -             21 JR         -             -
+96     08 ADD        07 LD         -             -             JR            -
+97     09 ST         08 ADD        07 LD         -             -             stall
+98     09 ST         08 ADD        -             07 LD         -             -
+99     10 HALT       09 ST         08 ADD        -             LD            -
+100    11 XOR        10 HALT       09 ST         08 ADD        -             -
+101    12 XOR        11 XOR        10 HALT       09 ST         ADD           -
+102    -             -             -             10 HALT       ST            -
+103    -             -             -             -             HALT          -
+
+Cycles: 103   Retired: 68   CPI: 1.51   Stalls: 1   Flushes: 15   Forwards: 13

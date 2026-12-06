@@ -1,0 +1,20 @@
+0x8208   #   0  LD   R1, [8]
+0x1448   #   1  ADD  R2, R1, R1
+0x1690   #   2  ADD  R3, R2, R2
+0x8809   #   3  LD   R4, [9]
+0x5B68   #   4  XOR  R5, R5, R5
+0x1D18   #   5  ADD  R6, R4, R3
+0xB707   #   6  BEQ  R3, R4, away
+0x2EE0   #   7  SUB  R7, R3, R4
+0xC702   #   8  BNE  R3, R4, taken
+0x1248   #   9  ADD  R1, R1, R1
+0x1248   #  10  ADD  R1, R1, R1
+0xDE0F   #  11  JAL  R7, sub
+0xA614   #  12  ST   R3, [20]
+0x0000   #  13  HALT
+0x0000   #  14  HALT
+0x16D0   #  15  ADD  R3, R3, R2
+0xEE00   #  16  JR   R7
+.data
+8 5
+9 3

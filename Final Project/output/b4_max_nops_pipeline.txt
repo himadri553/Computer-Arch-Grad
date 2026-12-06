@@ -1,0 +1,31 @@
+Engine: pipeline
+Halted: yes
+Registers:
+  R0 = 0 (0x00)
+  R1 = 32 (0x20)
+  R2 = 90 (0x5a)
+  R3 = 101 (0x65)
+  R4 = 1 (0x01)
+  R5 = 32 (0x20)
+  R6 = 128 (0x80)
+  R7 = 128 (0x80)
+Data memory used:
+  [8] = 1 (0x01)
+  [9] = 32 (0x20)
+  [10] = 128 (0x80)
+  [11] = 25 (0x19)
+  [24] = 12 (0x0c)
+  [25] = 90 (0x5a)
+  [26] = 33 (0x21)
+  [27] = 7 (0x07)
+  [28] = 101 (0x65)
+  [29] = 64 (0x40)
+  [30] = 55 (0x37)
+  [31] = 90 (0x5a)
+  [40] = 101 (0x65)
+Instructions retired: 156
+Cycles: 160
+CPI: 1.03
+Stall cycles: 0
+Flush cycles: 0
+Forwarded operands: 0

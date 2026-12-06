@@ -1,0 +1,29 @@
+Cycle  IF            ID            EX            MEM           WB            Event         
+-------------------------------------------------------------------------------------------
+1      00 LD         -             -             -             -             -
+2      01 ADD        00 LD         -             -             -             -
+3      02 ADD        01 ADD        00 LD         -             -             stall
+4      02 ADD        01 ADD        -             00 LD         -             -
+5      03 LD         02 ADD        01 ADD        -             LD            -
+6      04 XOR        03 LD         02 ADD        01 ADD        -             -
+7      05 ADD        04 XOR        03 LD         02 ADD        ADD           -
+8      06 BEQ        05 ADD        04 XOR        03 LD         ADD           -
+9      07 SUB        06 BEQ        05 ADD        04 XOR        LD            -
+10     08 BNE        07 SUB        06 BEQ        05 ADD        XOR           -
+11     09 ADD        08 BNE        07 SUB        06 BEQ        ADD           -
+12     10 ADD        09 ADD        08 BNE        07 SUB        BEQ           flush
+13     11 JAL        -             -             08 BNE        SUB           -
+14     12 ST         11 JAL        -             -             BNE           -
+15     13 HALT       12 ST         11 JAL        -             -             flush
+16     15 ADD        -             -             11 JAL        -             -
+17     16 JR         15 ADD        -             -             JAL           -
+18     17 HALT       16 JR         15 ADD        -             -             -
+19     18 HALT       17 HALT       16 JR         15 ADD        -             flush
+20     12 ST         -             -             16 JR         ADD           -
+21     13 HALT       12 ST         -             -             JR            -
+22     14 HALT       13 HALT       12 ST         -             -             -
+23     15 ADD        14 HALT       13 HALT       12 ST         -             -
+24     -             -             -             13 HALT       ST            -
+25     -             -             -             -             HALT          -
+
+Cycles: 25   Retired: 14   CPI: 1.79   Stalls: 1   Flushes: 3   Forwards: 5
