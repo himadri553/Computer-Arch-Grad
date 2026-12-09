@@ -20,7 +20,8 @@ No other packages are needed.
 src/        simulator source: isa, alu, decoder, regfile, memory, loader,
             functional, pipeline_regs, pipeline, pipeline_trace, selfcheck, report,
             assembler, compare_hazards, main
-tests/      pytest files, one per source module (plus test_hazards.py)
+tests/      pytest files for most source modules, plus test_benchmarks.py, test_cli.py,
+            test_hazards.py and test_trace.py
 programs/   benchmark programs: .asm (source) and .hex or .prog (machine code)
 output/     saved run results for each benchmark and hazard configuration
 ```
@@ -99,7 +100,7 @@ Source features:
 - A `.data` section with `address value` lines.
 - Errors report the line number, for example `error: line 7: unknown label 'foo'`.
 
-Running the assembler on each `.asm` file reproduces the `.hex` file for all four benchmarks (checked in `tests/test_assembler.py`).
+Running the assembler on each `.asm` file produces the same instruction words as the `.hex` file for all four benchmarks (checked in `tests/test_assembler.py`). The comments and layout can differ.
 
 ## Program file format
 
@@ -199,7 +200,7 @@ Where the cycles went:
 
 - **(a) to (b)**: stalls take the place of the NOPs. Without forwarding, each ALU result has to reach WB before the next instruction reads it, so the waits cost about as much as the NOPs did (B1: 92 to 90 cycles, B4: 160 to 154). B1 and B4 spend 32 and 56 cycles waiting.
 - **(b) to (c)**: forwarding removes most data stalls. What is left is the load-use stall (one per loop iteration in B1, the `LDR` then `ADD` pair).
-- **(c) to (d)**: the NOPs in the delay slots are gone. Each taken branch or jump now costs two flushed cycles, instead of two NOP instructions in the program. The full design is faster in every benchmark: 66 to 64 (B1), 70 to 56 (B2), 127 to 103 (B3), 105 to 93 (B4).
+- **(c) to (d)**: the NOPs in the delay slots are gone. Each taken branch or jump now causes one flush cycle that squashes the two wrong-path instructions behind it, instead of two NOP instructions in the program. The full design is faster in every benchmark: 66 to 64 (B1), 70 to 56 (B2), 127 to 103 (B3), 105 to 93 (B4).
 
 ### hazards.prog
 
@@ -228,6 +229,6 @@ This file has no NOPs and no delay slots, so it only runs correctly with `-hazar
 - With `-hazards off`, programs must use NOPs between a producer and a consumer, or the result is wrong.
 - With `off`, `stall`, and `forward`, branches and jumps have two delay slots that always run.
 - With `full`, delay slots are gone. In the delay-slot levels, a control instruction must not sit inside another one's delay slots. The functional engine rejects this; the pipeline does not check it.
-- The pipeline has no branch predictor. Every taken branch or jump costs two cycles.
+- The pipeline has no branch predictor. Every taken branch or jump squashes two instructions (one flush cycle in `full`, and two delay-slot instructions that still run in the other levels).
 - B4 only works for values 0..127.
 - Unused instruction bits must be zero. A word with a non-zero unused bit is an error.
