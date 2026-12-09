@@ -7,6 +7,12 @@ Examples (run from the project folder):
   python src/main.py -trace programs/b1_array_sum.hex       per-cycle pipeline diagram
 
 Exit codes: 0 ok, 1 self-check mismatch, 2 bad input or option, 3 run error.
+
+TODO:
+- Write up
+- Presentation
+- Check for program correctness
+
 """
 
 import argparse
